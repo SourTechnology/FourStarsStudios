@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#11120f">
+  <meta name="description" content="Explore, survive, and craft in Ruins of Ecstasy, a low-poly isometric survival RPG by Four Stars Studios.">
+  <title>Ruins of Ecstasy — Four Stars Studios</title>
+
+  <style>
+    :root {
+      --ink: #f3ecd9;
+      --muted: #c1b79d;
+      --gold: #e4b95f;
+      --night: #11120f;
+      --line: rgba(238, 218, 171, .2);
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      color: var(--ink);
+      background: var(--night);
+      font-family: var(--sans);
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+
+    /* Mobile-first page: stays phone-width on larger screens. */
+    .site {
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      overflow: hidden;
+      background: var(--night);
+      box-shadow: 0 0 80px rgba(0,0,0,.4);
+    }
+
+    .hero {
+      min-height: 760px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      isolation: isolate;
+      padding: max(18px, env(safe-area-inset-top)) 20px max(20px, env(safe-area-inset-bottom));
+      background:
+        linear-gradient(180deg, rgba(10,12,10,.65), rgba(10,12,10,.28) 25%, rgba(10,12,10,.78) 64%, #11120f 100%),
+        url("https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1000&q=85") center / cover;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 48px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid rgba(255,255,255,.2);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font: 12px var(--serif);
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+
+    .brand-mark {
+      width: 25px;
+      height: 25px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 25px;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      transform: rotate(45deg);
+    }
+
+    .brand-mark span { transform: rotate(-45deg); }
+
+    .studio-link {
+      padding: 9px 10px;
+      border: 1px solid rgba(228,185,95,.65);
+      color: var(--gold);
+      font-size: 9px;
+      letter-spacing: .08em;
+      text-align: center;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .studio-link:active { background: var(--gold); color: var(--night); }
+
+    .hero-content { margin: auto 0; padding: 58px 0 38px; }
+
+    .eyebrow {
+      color: var(--gold);
+      font-size: 10px;
+      letter-spacing: .2em;
+      line-height: 1.6;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 16px 0;
+      font: 400 clamp(51px, 15vw, 74px)/.9 var(--serif);
+      letter-spacing: -.055em;
+      text-transform: uppercase;
+    }
+
+    h1 span { color: var(--gold); }
+
+    .hero-copy {
+      max-width: 390px;
+      margin: 0;
+      color: #e0d8c6;
+      font-size: 14px;
+      line-height: 1.75;
+    }
+
+    .actions { display: grid; gap: 10px; margin-top: 25px; }
+
+    .button {
+      width: 100%;
+      min-height: 49px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 16px;
+      border: 1px solid var(--gold);
+      background: var(--gold);
+      color: #17150f;
+      font-size: 10px;
+      font-weight: 750;
+      letter-spacing: .14em;
+      text-align: center;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background .2s, transform .2s;
+    }
+
+    .button:active { transform: scale(.98); }
+
+    .button.secondary {
+      color: var(--ink);
+      background: rgba(18,18,15,.55);
+      border-color: rgba(243,236,217,.5);
+    }
+
+    .hero-bottom {
+      display: grid;
+      gap: 15px;
+      color: #c8c0ae;
+      font-size: 9px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .scroll-cue { display: flex; align-items: center; gap: 10px; }
+    .scroll-cue::before { content: ""; width: 32px; height: 1px; background: var(--gold); }
+
+    .rating-badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: fit-content;
+      max-width: 100%;
+      padding: 8px 10px;
+      border: 1px solid rgba(243,236,217,.55);
+      background: rgba(17,18,15,.82);
+      color: var(--ink);
+      letter-spacing: normal;
+      text-transform: none;
+    }
+
+    .rating-mark {
+      flex: 0 0 34px;
+      width: 34px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border: 2px solid var(--ink);
+      font-size: 25px;
+      font-weight: 800;
+    }
+
+    .rating-copy { font-size: 8px; line-height: 1.45; }
+    .rating-copy strong {
+      display: block;
+      margin-bottom: 2px;
+      font-size: 9px;
+      letter-spacing: .08em;
+    }
+
+    section { padding: 70px 20px; }
+
+    .section-heading { margin-bottom: 30px; }
+
+    .section-heading h2 {
+      margin: 12px 0;
+      font: 400 clamp(35px, 10vw, 48px)/1.02 var(--serif);
+      letter-spacing: -.035em;
+    }
+
+    .section-heading p,
+    .world-copy p,
+    .studio-copy p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .intro {
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(112,79,36,.12), transparent 58%),
+        var(--night);
+    }
+
+    .feature-grid { display: grid; gap: 10px; }
+
+    .feature {
+      padding: 22px 20px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.015);
+    }
+
+    .feature .number { color: var(--gold); font: 17px var(--serif); }
+    .feature h3 { margin: 16px 0 8px; font: 23px var(--serif); }
+    .feature p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.75; }
+
+    .world {
+      background:
+        linear-gradient(180deg, rgba(14,15,12,.54), rgba(14,15,12,.97)),
+        url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1000&q=80") center / cover;
+    }
+
+    .world-art {
+      min-height: 235px;
+      margin-bottom: 28px;
+      border: 1px solid rgba(228,185,95,.45);
+      background:
+        linear-gradient(145deg, rgba(13,16,12,.08), rgba(13,16,12,.5)),
+        url("https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=900&q=85") center / cover;
+    }
+
+    .world-copy h2,
+    .studio-copy h2 {
+      margin: 12px 0 15px;
+      font: 400 clamp(36px, 10vw, 48px)/1.02 var(--serif);
+    }
+
+    .world-list { list-style: none; margin: 22px 0 0; padding: 0; }
+
+    .world-list li {
+      padding: 12px 0;
+      border-top: 1px solid var(--line);
+      color: #e2d9c5;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .world-list li::before { content: "✦"; color: var(--gold); margin-right: 10px; }
+
+    .quote {
+      padding: 62px 22px;
+      text-align: center;
+      background: #191913;
+      border-block: 1px solid var(--line);
+    }
+
+    .quote blockquote {
+      margin: 0;
+      color: #e7ddc6;
+      font: italic 27px/1.35 var(--serif);
+    }
+
+    .quote cite {
+      display: block;
+      margin-top: 18px;
+      color: var(--gold);
+      font: normal 9px var(--sans);
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .studio {
+      background: linear-gradient(145deg, #1d1b14, #11120f 75%);
+      border-top: 1px solid var(--line);
+    }
+
+    .studio-mark {
+      width: 58px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 22px;
+      color: var(--gold);
+      border: 1px solid rgba(228,185,95,.7);
+      font: 28px var(--serif);
+      transform: rotate(45deg);
+    }
+
+    .studio-mark span { transform: rotate(-45deg); }
+    .studio-copy h2 { font-size: 38px; }
+    .studio-copy p { margin-bottom: 22px; }
+
+    .studio-button {
+      display: inline-flex;
+      min-height: 46px;
+      align-items: center;
+      justify-content: center;
+      padding: 0 17px;
+      border: 1px solid rgba(228,185,95,.7);
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .studio-button:active { background: var(--gold); color: var(--night); }
+
+    .signup { text-align: center; }
+    .signup .section-heading { margin-bottom: 25px; }
+    .signup .section-heading p { margin: 0; }
+    .signup-form { display: grid; gap: 9px; }
+
+    .signup-form input {
+      width: 100%;
+      min-height: 49px;
+      padding: 13px 14px;
+      color: var(--ink);
+      background: #1a1b16;
+      border: 1px solid var(--line);
+      outline: none;
+    }
+
+    .signup-form input:focus { border-color: var(--gold); }
+
+    #form-message {
+      min-height: 38px;
+      margin-top: 12px;
+      color: var(--gold);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    footer {
+      padding: 22px 20px max(22px, env(safe-area-inset-bottom));
+      border-top: 1px solid var(--line);
+      color: #938b78;
+      font-size: 9px;
+      letter-spacing: .1em;
+      line-height: 1.8;
+      text-transform: uppercase;
+    }
+
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 8px; }
+    .footer-links a:hover { color: var(--gold); }
+
+    @media (max-width: 360px) {
+      .hero { padding-inline: 16px; }
+      section { padding-inline: 16px; }
+      .brand { font-size: 10px; }
+      .studio-link { font-size: 8px; padding: 8px; }
+      .rating-copy { font-size: 7px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="site">
+    <header class="hero" id="top">
+      <div class="topbar">
+        <a class="brand" href="#top" aria-label="Ruins of Ecstasy home">
+          <span class="brand-mark"><span>✦</span></span>
+          <span>Ruins of Ecstasy</span>
+        </a>
+        <a class="studio-link" href="#studio">Four Stars Studios</a>
+      </div>
+
+      <div class="hero-content">
+        <div class="eyebrow">A low-poly open-world survival crafting RPG</div>
+        <h1>Ruins of<br><span>Ecstasy</span></h1>
+        <p class="hero-copy">
+          Explore a low-poly world in a top-down 2.5D isometric adventure.
+          Gather, craft, and grow stronger—with a focused interface built around
+          health, thirst, and a simple crafting scroll bar.
+        </p>
+        <div class="actions">
+          <a class="button" href="#newsletter">Follow the journey</a>
+          <a class="button secondary" href="#features">Discover the game</a>
+        </div>
+      </div>
+
+      <div class="hero-bottom">
+        <div class="scroll-cue">A low-poly world waiting to be explored</div>
+        <div class="rating-badge" aria-label="Intended for mature audiences 17 and older">
+          <span class="rating-mark">M</span>
+          <span class="rating-copy">
+            <strong>INTENDED FOR MATURE 17+</strong>
+            Strong Language · Mild Blood and Gore · Cartoon Violence
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro" id="features">
+        <div class="section-heading">
+          <div class="eyebrow">Low-poly world. Focused survival.</div>
+          <h2>Stay alive. Make what you need.</h2>
+          <p>
+            Explore a connected low-poly world at your own pace. Gather resources,
+            discover new places, and shape your journey without a crowded HUD or
+            dungeon-crawler structure.
+          </p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature">
+            <div class="number">01 / EXPLORE</div>
+            <h3>A world, not a dungeon</h3>
+            <p>Roam a stylized low-poly landscape of wild places, settlements, and ancient ruins.</p>
+          </article>
+          <article class="feature">
+            <div class="number">02 / CRAFT</div>
+            <h3>Craft from a scroll</h3>
+            <p>Browse recipes through a simple crafting scroll bar and make useful items.</p>
+          </article>
+          <article class="feature">
+            <div class="number">03 / SURVIVE</div>
+            <h3>Only what matters</h3>
+            <p>Track health and thirst. No hunger meter, no hotbar, and no cluttered interface.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="world" id="world">
+        <div class="world-art" role="img" aria-label="Stylized forest landscape"></div>
+        <div class="world-copy">
+          <div class="eyebrow">The world beyond</div>
+          <h2>Simple shapes. Strange places.</h2>
+          <p>
+            Explore a stylized low-poly wilderness where nature has reclaimed
+            the old world. Find resources, uncover places left behind, and decide
+            what kind of life you will build there.
+          </p>
+          <ul class="world-list">
+            <li>Low-poly graphics and top-down 2.5D isometric exploration</li>
+            <li>Open-world survival crafting and RPG progression</li>
+            <li>Health and thirst are the core survival meters</li>
+            <li>Recipe crafting through a scroll bar—no hotbar</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="quote">
+        <blockquote>“The ruins are quiet. The wilderness is not.”</blockquote>
+        <cite>Ruins of Ecstasy</cite>
+      </section>
+
+      <section class="studio" id="studio">
+        <div class="studio-mark" aria-hidden="true"><span>✦</span></div>
+        <div class="studio-copy">
+          <div class="eyebrow">The team behind the game</div>
+          <h2>Four Stars Studios</h2>
+          <p>
+            An independent studio creating memorable worlds and distinctive
+            adventures. Ruins of Ecstasy is our latest project.
+          </p>
+          <a class="studio-button" href="#newsletter">Follow the studio</a>
+        </div>
+      </section>
+
+      <section class="signup" id="newsletter">
+        <div class="section-heading">
+          <div class="eyebrow">The journey is just beginning</div>
+          <h2>Follow the world as it takes shape.</h2>
+          <p>Sign up for development news, first looks, and announcements from Four Stars Studios.</p>
+        </div>
+        <form class="signup-form" id="signup-form">
+          <label for="email" style="position:absolute;left:-9999px">Email address</label>
+          <input id="email" type="email" placeholder="Your email address" required>
+          <button class="button" type="submit">Sign up</button>
+        </form>
+        <div id="form-message" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer>
+      <div>© <span id="year"></span> Four Stars Studios</div>
+      <div>Ruins of Ecstasy · Game details subject to change</div>
+      <div class="footer-links">
+        <a href="#top">Back to top ↑</a>
+        <a href="#studio">The studio</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    document.getElementById("signup-form").addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const email = document.getElementById("email");
+      const message = document.getElementById("form-message");
+
+      if (!email.checkValidity()) {
+        email.reportValidity();
+        return;
+      }
+
+      message.textContent =
+        "Thanks for following Four Stars Studios! This demo form is ready to connect to your mailing list.";
+      email.value = "";
+    });
+  </script>
+</body>
+</html>
